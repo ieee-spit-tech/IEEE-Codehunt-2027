@@ -1,0 +1,88 @@
+/* ============================================================
+   CODEHUNT 2027 design tokens
+   Three layers: primitive → semantic → component
+   ============================================================ */
+
+:root {
+  /* ---------- Primitive ---------- */
+  --prim-black-950: #080808;
+  --prim-black-900: #111111;
+  --prim-grey-850: #171717;
+  --prim-grey-800: #202020;
+  --prim-grey-700: #2c2c2c;
+  --prim-grey-500: #6b6865;
+  --prim-grey-400: #8f8b86;
+  --prim-grey-300: #b5b0a9;
+  --prim-white-50: #f4f1ec;
+  --prim-red-600: #d71920;
+  --prim-red-500: #e5323a;
+  --prim-red-800: #a30f18;
+  --prim-green-500: #3ddc84;
+
+  --prim-space-1: 0.25rem;
+  --prim-space-2: 0.5rem;
+  --prim-space-3: 0.75rem;
+  --prim-space-4: 1rem;
+  --prim-space-6: 1.5rem;
+  --prim-space-8: 2rem;
+  --prim-space-12: 3rem;
+  --prim-space-16: 4rem;
+  --prim-space-24: 6rem;
+  --prim-space-32: 8rem;
+
+  /* ---------- Semantic ---------- */
+  --color-bg: var(--prim-black-950);
+  --color-surface: var(--prim-black-900);
+  --color-surface-raised: var(--prim-grey-800);
+  --color-line: rgba(244, 241, 236, 0.12);
+  --color-line-strong: rgba(244, 241, 236, 0.24);
+  --color-text: var(--prim-white-50);
+  --color-text-muted: var(--prim-grey-300); /* 9.6:1 on bg */
+  --color-text-subtle: var(--prim-grey-400); /* 6.1:1 on bg */
+  --color-accent: var(--prim-red-600);
+  --color-accent-hover: var(--prim-red-500);
+  --color-accent-deep: var(--prim-red-800);
+  --color-success: var(--prim-green-500);
+  --color-focus: var(--prim-red-500);
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, monospace;
+
+  --section-pad-y: clamp(5rem, 12vh, 9rem);
+  --container-max: 1240px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --shadow-laser: 0 0 12px rgba(215, 25, 32, 0.55), 0 0 32px rgba(215, 25, 32, 0.25);
+  --shadow-panel: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+
+  /* Motion tokens — duration scales with distance/importance */
+  --dur-instant: 120ms;
+  --dur-fast: 200ms;
+  --dur-base: 350ms;
+  --dur-slow: 700ms;
+  --dur-cinematic: 1200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- Component ---------- */
+  --btn-primary-bg: var(--color-accent);
+  --btn-primary-bg-hover: var(--color-accent-hover);
+  --btn-primary-fg: var(--prim-white-50);
+  --btn-ghost-border: var(--color-line-strong);
+  --btn-ghost-border-hover: var(--color-accent);
+  --btn-height: 3.25rem;
+  --nav-height: 4rem;
+  --dossier-bg: #e9e4da;
+  --dossier-fg: #141414;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-cinematic: 0ms;
+  }
+}

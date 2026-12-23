@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './effects.css';
+@import './descent.css';
+@import './cursor.css';
+
+@theme {
+  --color-ink: #080808;
+  --color-coal: #111111;
+  --color-steel: #202020;
+  --color-blood: #d71920;
+  --color-crimson: #a30f18;
+  --color-bone: #f4f1ec;
+  --color-muted: #b5b0a9;
+  --color-subtle: #8f8b86;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: var(--nav-height);
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--prim-white-50);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-mission {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .section-pad {
+    padding-block: var(--section-pad-y);
+  }
+  .label-mono {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--color-accent);
+    color: var(--prim-white-50);
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}

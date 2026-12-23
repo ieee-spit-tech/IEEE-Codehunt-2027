@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.*
+*.local
+.DS_Store
+.screenshots
+
+# Original Veo frames (212 MB, watermarked) — no longer used by the site; kept out of git.
+codehunt_video_frames/

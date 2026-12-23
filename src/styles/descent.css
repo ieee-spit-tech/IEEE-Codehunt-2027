@@ -1,0 +1,218 @@
+/* ── Descent sequence: hero → shaft → workstation ─────────────────────── */
+
+.descent {
+  overflow-x: clip; /* swinging rope never causes horizontal scroll */
+}
+
+.descent-shaft {
+  height: 130svh;
+}
+.descent-station {
+  height: 92svh;
+  --desk-y: 70%;
+}
+@media (max-width: 767px) {
+  .descent-shaft { height: 85svh; }
+  .descent-station { height: 80svh; --desk-y: 64%; }
+  .descent-monitor { width: 158px; }
+  .descent-monitor__screen { padding: 0.6rem; }
+}
+
+/* Ribbed metal side walls */
+.descent-wall {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 118px, rgb(255 255 255 / 0.06) 118px 120px, transparent 120px 124px),
+    linear-gradient(90deg, #121214, #19191c 60%, #0b0b0c);
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.05);
+}
+.descent-wall--right {
+  transform: scaleX(-1);
+}
+
+/* Laser grids */
+.descent-grid {
+  height: 0;
+  transform: rotate(var(--tilt));
+  transition: opacity 0.35s ease;
+}
+.descent-grid__beam {
+  position: absolute;
+  left: max(7vw, 2rem);
+  right: max(7vw, 2rem);
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff3a40, #d71920 50%, #ff3a40);
+  box-shadow: 0 0 10px 1px rgb(215 25 32 / 0.85), 0 0 34px 4px rgb(215 25 32 / 0.35);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.45s ease;
+  animation: grid-flicker 2.6s steps(1) infinite;
+}
+.descent-grid__beam--2 {
+  top: 22px;
+  opacity: 0.55;
+  animation-delay: -1.3s;
+}
+.descent-grid__emitter {
+  position: absolute;
+  top: -7px;
+  width: 10px;
+  height: 16px;
+  background: #1d1d20;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 0 12px rgb(215 25 32 / 0.6);
+}
+.descent-grid__label {
+  position: absolute;
+  right: calc(max(7vw, 2rem) + 1rem);
+  top: -1.9rem;
+  text-align: right;
+  font-size: 0.62rem;
+  color: var(--color-text-subtle);
+}
+.descent-grid__status::after { content: 'Armed'; color: var(--color-accent); }
+
+.descent-grid[data-state='bypassed'] .descent-grid__beam {
+  transform: scaleX(0);
+  opacity: 0;
+  animation: none;
+}
+.descent-grid[data-state='bypassed'] .descent-grid__emitter { box-shadow: none; }
+.descent-grid[data-state='bypassed'] .descent-grid__status::after { content: 'Bypassed'; color: #3ddc84; }
+
+@keyframes grid-flicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 0.75; }
+  48% { opacity: 1; }
+  83% { opacity: 0.85; }
+}
+
+/* Rope — braided dark cord matching the photographed rope it continues */
+.descent-rope {
+  transform-origin: 50% 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.55), transparent 35%, rgb(255 255 255 / 0.1) 50%, transparent 65%, rgb(0 0 0 / 0.6)),
+    repeating-linear-gradient(150deg, #1e1715 0 3px, #3a2c28 3px 4.5px, #171211 4.5px 7px);
+  box-shadow: 0 0 6px rgb(215 25 32 / 0.3);
+}
+
+/* Operative photo + silhouette-masked lighting layers */
+.op-figure {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.op-figure.is-ready { opacity: 1; }
+.op-body,
+.op-turn { will-change: transform; }
+.op-look {
+  --op-mask: linear-gradient(transparent, transparent); /* nothing shows until the photo has loaded */
+}
+.op-img {
+  filter: drop-shadow(0 26px 30px rgb(0 0 0 / 0.7));
+  -webkit-user-drag: none;
+}
+.op-mask {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--op-mask) center / 100% 100% no-repeat;
+  mask: var(--op-mask) center / 100% 100% no-repeat;
+  will-change: opacity;
+}
+.op-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: blur(16px);
+  will-change: opacity;
+}
+.op-glow .op-mask {
+  background: rgb(215 25 32 / 0.95);
+  transform: scale(1.025);
+}
+/* key light from the laser side (upper left), the same direction as the photo's own red light */
+.op-rim {
+  background: linear-gradient(160deg, rgb(255 55 45 / 0.5) 0%, rgb(215 25 32 / 0.16) 30%, transparent 58%);
+  opacity: 0.3;
+}
+.op-shade {
+  background: #050505;
+  opacity: 0;
+}
+
+/* Laptop touch-down */
+.descent-contact {
+  height: 18px;
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(215 25 32 / 0.55), rgb(0 0 0 / 0.6) 45%, transparent 72%);
+  opacity: var(--landed, 0);
+}
+
+/* Monitor placement: standing on the desk beside the laptop, or set into the desk front on phones */
+.descent-console {
+  top: var(--desk-y);
+  transform: translateY(-100%);
+}
+.descent-console[data-place='below'] {
+  transform: translateY(1rem);
+}
+.descent-console[data-place='below'] .descent-monitor__stand { display: none; }
+
+/* Depth HUD */
+.descent-hud {
+  font-family: var(--font-code);
+}
+
+/* Workstation */
+.descent-spot {
+  background: radial-gradient(ellipse 50% 100% at 50% 0%, rgb(255 230 225 / 0.07), transparent 70%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+}
+.descent-monitor {
+  width: clamp(190px, 26vw, 360px);
+}
+.descent-monitor__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: radial-gradient(ellipse at 50% 40%, #1a0708, #0a0606 70%);
+  box-shadow: 0 0 0 6px #121214, 0 0 60px rgb(215 25 32 / 0.18);
+  padding: 1rem;
+  font-family: var(--font-code);
+  font-size: clamp(0.55rem, 0.9vw, 0.78rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d8a9a6;
+  transition: box-shadow 0.4s ease;
+}
+.descent-monitor__lines { display: none; }
+.descent-monitor__lines p + p { margin-top: 0.4em; }
+.descent-station[data-state='idle'] [data-when='idle'],
+.descent-station[data-state='linking'] [data-when='linking'],
+.descent-station[data-state='granted'] [data-when='granted'] { display: block; }
+.descent-station[data-state='granted'] .descent-monitor__screen {
+  box-shadow: 0 0 0 6px #121214, 0 0 70px rgb(61 220 132 / 0.18);
+}
+.descent-monitor__bar {
+  margin-top: 0.8em;
+  height: 3px;
+  background: rgb(255 255 255 / 0.08);
+  overflow: hidden;
+}
+.descent-monitor__bar span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: var(--color-accent);
+  animation: indeterminate 1.2s ease-in-out infinite;
+}
+.descent-monitor__stand {
+  width: 22%;
+  height: 22px;
+  margin: 6px auto 0;
+  background: linear-gradient(180deg, #1a1a1d, #0e0e10);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .descent-grid__beam,
+  .descent-monitor__bar span { animation: none; }
+}

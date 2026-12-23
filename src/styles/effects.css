@@ -1,0 +1,189 @@
+/* Cinematic effects — all decorative layers are pointer-events: none */
+
+.fx-grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+.fx-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.fx-grid {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.laser-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent) 20%, #ff4a50 50%, var(--color-accent) 80%, transparent);
+  box-shadow: var(--shadow-laser);
+}
+
+/* Loader scan beam */
+.fx-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  box-shadow: 0 0 24px 4px rgba(215, 25, 32, 0.45);
+  animation: scan 2.4s var(--ease-in-out) infinite alternate;
+}
+@keyframes scan {
+  from { top: 18%; }
+  to { top: 82%; }
+}
+
+.loader-indeterminate {
+  animation: indeterminate 1.4s var(--ease-in-out) infinite;
+}
+@keyframes indeterminate {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+/* Redaction bar — reveals text when .is-revealed is set */
+.redact {
+  position: relative;
+  display: inline;
+}
+.redact::after {
+  content: '';
+  position: absolute;
+  inset: -0.05em -0.15em;
+  background: #0c0c0c;
+  transform-origin: right center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.is-revealed .redact::after {
+  transform: scaleX(0);
+}
+
+/* Stamp */
+.stamp {
+  display: inline-block;
+  border: 2px solid currentColor;
+  padding: 0.2em 0.6em;
+  font-family: var(--font-code);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  transform: rotate(-6deg);
+  opacity: 0.85;
+}
+
+/* Static noise for encrypted monitors */
+.fx-static {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.5'/%3E%3C/svg%3E");
+  animation: grain 0.6s steps(4) infinite;
+}
+
+/* CSS-only laser backdrop — WebGL fallback & reduced-motion hero */
+.fx-laser-fallback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 55%, rgba(215, 25, 32, 0.18), transparent 70%),
+    linear-gradient(180deg, #0b0b0b, #080808 60%, #0d0606);
+}
+.fx-laser-fallback span {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  box-shadow: var(--shadow-laser);
+  opacity: 0.7;
+  animation: laser-drift 9s ease-in-out infinite alternate;
+}
+.fx-laser-fallback span:nth-child(1) { top: 34%; transform: rotate(-9deg); }
+.fx-laser-fallback span:nth-child(2) { top: 58%; transform: rotate(6deg); animation-delay: -3s; }
+.fx-laser-fallback span:nth-child(3) { top: 76%; transform: rotate(-3deg); animation-delay: -6s; opacity: 0.45; }
+@keyframes laser-drift {
+  to { translate: 0 6vh; }
+}
+
+/* Blinking caret */
+.caret::after {
+  content: '_';
+  margin-left: 0.1em;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Scroll cue */
+.scroll-cue-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(var(--color-accent), transparent);
+  transform-origin: top;
+  animation: cue 2s var(--ease-in-out) infinite;
+}
+@keyframes cue {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ── Intro exit: the vault opening dilates outward from the centre, revealing the hero beneath. */
+@property --iris {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -16%;
+}
+.intro-iris {
+  --iris: -16%; /* fully closed: the 14% feather sits below zero, so nothing shows through */
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--iris), #000 calc(var(--iris) + 14%));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--iris), #000 calc(var(--iris) + 14%));
+  transition:
+    --iris 1.05s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.35s ease 0.75s;
+}
+.intro-iris.is-open {
+  --iris: 120%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-iris {
+    transition: opacity 0.3s ease;
+  }
+  .fx-grain::after,
+  .fx-static,
+  .fx-laser-fallback span,
+  .fx-scan-beam,
+  .caret::after,
+  .scroll-cue-line {
+    animation: none;
+  }
+  .redact::after {
+    transform: scaleX(0);
+  }
+}
