@@ -23,6 +23,7 @@ export default function CinematicIntro({ onReveal, onComplete }) {
   const [phase, setPhase] = useState('loading') // loading | playing | exiting
   const [slow, setSlow] = useState(false)
   const [exitReason, setExitReason] = useState(null)
+  const [skipShown, setSkipShown] = useState(false)
   const leaving = useRef(false)
   const flashRef = useRef(null)
 
@@ -61,7 +62,13 @@ export default function CinematicIntro({ onReveal, onComplete }) {
     }
   }, [phase, exit])
 
-  // Esc skips.
+  // The Skip button appears after a short delay, so the opening isn't cluttered.
+  useEffect(() => {
+    const id = window.setTimeout(() => setSkipShown(true), introConfig.skipDelayMs)
+    return () => window.clearTimeout(id)
+  }, [])
+
+  // Esc skips (at any time, even before the button shows).
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && skip()
     window.addEventListener('keydown', onKey)
@@ -107,9 +114,10 @@ export default function CinematicIntro({ onReveal, onComplete }) {
       <button
         type="button"
         onClick={skip}
-        className="absolute right-4 top-4 sm:right-6 sm:top-6 z-20 inline-flex items-center gap-2 px-3 py-2 label-mono text-bone/70 hover:text-bone border border-white/10 hover:border-white/30 bg-black/30 backdrop-blur-[2px] transition-colors"
-        style={{ opacity: exiting ? 0 : 1 }}
-        tabIndex={exiting ? -1 : 0}
+        className="absolute right-4 top-4 sm:right-6 sm:top-6 z-20 inline-flex items-center gap-2 px-3 py-2 label-mono text-bone/70 hover:text-bone border border-white/10 hover:border-white/30 bg-black/30 backdrop-blur-[2px] transition-[color,border-color,opacity,visibility] duration-500"
+        style={{ opacity: exiting || !skipShown ? 0 : 1, visibility: exiting || !skipShown ? 'hidden' : 'visible' }}
+        tabIndex={exiting || !skipShown ? -1 : 0}
+        aria-hidden={!skipShown || undefined}
       >
         Skip intro
         <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />

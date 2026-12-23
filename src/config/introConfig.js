@@ -6,6 +6,9 @@ export const introConfig = {
   /** Remember for this browser tab that the intro has played (reloads skip it). */
   sessionKey: 'codehunt:intro-played',
 
+  /** The Skip intro button appears this long after the intro opens (Esc skips at any time). */
+  skipDelayMs: 5000,
+
   /** Exit transition length in ms (vault iris + fade) after the shot ends. */
   exitMs: 1100,
   /** Show the "slow connection" note after this long. */

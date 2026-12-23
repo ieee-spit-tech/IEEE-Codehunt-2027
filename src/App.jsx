@@ -26,6 +26,8 @@ export default function App() {
   useSmoothScroll({ enabled: !caps.reducedMotion, paused: introOn })
   const { active, progress } = useActiveSection(sectionsReady)
 
+  const covered = introOn && !revealed ? true : undefined
+
   const handleReveal = useCallback(() => setRevealed(true), [])
   const handleIntroDone = useCallback(() => setIntroOn(false), [])
   const handleSectionsReady = useCallback(() => setSectionsReady(true), [])
@@ -51,17 +53,19 @@ export default function App() {
 
   return (
     <>
-      <a href="#briefing" className="skip-link">
-        Skip to content
-      </a>
-
       {introOn && <CinematicIntro onReveal={handleReveal} onComplete={handleIntroDone} />}
 
+      {/* While the intro covers the page, nothing behind it can be focused or clicked. */}
+      <div inert={covered}>
+        <a href="#briefing" className="skip-link">
+          Skip to content
+        </a>
+        <MissionNavigation active={active} />
+        <MissionProgress active={active} progress={progress} />
+      </div>
       <div className="fx-grain" aria-hidden="true" />
-      <MissionNavigation active={active} />
-      <MissionProgress active={active} progress={progress} />
 
-      <main id="main" inert={introOn && !revealed ? true : undefined}>
+      <main id="main" inert={covered}>
         <DescentSequence caps={caps} revealed={revealed}>
           <HeroSection caps={caps} revealed={revealed} />
         </DescentSequence>
@@ -70,7 +74,9 @@ export default function App() {
         </Suspense>
       </main>
 
-      <Footer onReplayIntro={caps.reducedMotion ? undefined : replayIntro} />
+      <div inert={covered}>
+        <Footer onReplayIntro={caps.reducedMotion ? undefined : replayIntro} />
+      </div>
       <MissionCursor enabled={caps.finePointer && !caps.reducedMotion} />
     </>
   )
