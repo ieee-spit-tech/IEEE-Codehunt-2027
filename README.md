@@ -17,7 +17,6 @@ Edit `src/config/eventConfig.js` only. No component changes are needed.
 Leave any value that hasn't been confirmed as `null`, `''` or `[]`. The site then shows "To be declassified" instead of made-up details. This applies to:
 
 - registration and WhatsApp links (`UNSTOP_REGISTRATION_URL`, `WHATSAPP_GROUP_URL`)
-- prize pool and rewards
 - tracks and rules
 - team size, eligibility and venue
 - timings
@@ -128,7 +127,7 @@ How it works:
   - Glow that scales with cursor speed.
 - **States:**
   - Over links and buttons: the ring becomes a dashed scanning circle, in off-white so it shows on red buttons.
-  - Over cards marked `data-cursor="card"`: red corner brackets lock on with a scan sweep. Currently marked: Operations, Tracks, Team and Rewards tiers.
+  - Over cards marked `data-cursor="card"`: red corner brackets lock on with a scan sweep. Currently marked: Operations, Tracks and Team.
   - On click: a red pulse.
 - **Only for mouse and trackpad without reduced motion.** Touch devices and reduced-motion visitors keep the native cursor, because nothing is rendered.
 - **Never gets in the way.** The overlay ignores pointer events, so clicking, text selection and keyboard focus are unchanged. Text fields keep the native I-beam.

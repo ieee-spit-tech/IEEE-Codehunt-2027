@@ -140,7 +140,7 @@ export default function MissionNavigation({ active }) {
                 e.preventDefault()
                 navigate('register')
               }}
-              className="hidden sm:inline-flex h-10 items-center bg-blood px-4 font-code text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-bone transition-colors duration-200 hover:bg-[var(--color-accent-hover)]"
+              className="inline-flex h-10 items-center bg-blood px-3 sm:px-4 font-code text-[0.68rem] sm:text-[0.7rem] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-bone shadow-[var(--shadow-laser)] transition-colors duration-200 hover:bg-[var(--color-accent-hover)]"
             >
               Register
             </a>

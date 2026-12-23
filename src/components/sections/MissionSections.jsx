@@ -3,8 +3,6 @@ import Briefing from './Briefing'
 import Operations from './Operations'
 import Tracks from './Tracks'
 import Rules from './Rules'
-import Timeline from './Timeline'
-import Rewards from './Rewards'
 import IntelligenceTeam from './IntelligenceTeam'
 import Registration from './Registration'
 
@@ -23,8 +21,6 @@ export default function MissionSections({ onReady }) {
       <Operations />
       <Tracks />
       <Rules />
-      <Timeline />
-      <Rewards />
       <IntelligenceTeam />
       <Registration />
     </>

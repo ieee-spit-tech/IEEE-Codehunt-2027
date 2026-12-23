@@ -3,7 +3,7 @@ import Section from '../ui/Section'
 import Button from '../ui/Button'
 import { eventConfig, safeHttpsUrl } from '../../config/eventConfig'
 
-/** 07 — Final extraction. Links come only from eventConfig (https only); otherwise a locked state. */
+/** 05 —Final extraction. Links come only from eventConfig (https only); otherwise a locked state. */
 export default function Registration() {
   const unstop = safeHttpsUrl(eventConfig.links.unstop)
   const whatsapp = safeHttpsUrl(eventConfig.links.whatsapp)
@@ -17,7 +17,7 @@ export default function Registration() {
 
       <div className="mx-auto max-w-4xl text-center py-8 sm:py-16">
         <p data-reveal className="label-mono text-blood">
-          <span className="text-subtle">07</span>&nbsp;&nbsp;—&nbsp;&nbsp;Final extraction
+          <span className="text-subtle">05</span>&nbsp;&nbsp;—&nbsp;&nbsp;Final extraction
         </p>
         <h2
           id="register-title"

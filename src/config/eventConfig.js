@@ -29,7 +29,6 @@ export const eventConfig = {
   reportingTime: null, // e.g. '08:30 AM IST'
   registrationDeadline: null, // e.g. '15 JANUARY 2027'
   venue: null, // e.g. 'Sardar Patel Institute of Technology, Mumbai'
-  prizePool: null, // e.g. '₹50,000'
   teamSize: null, // e.g. '2–4 members'
   eligibility: null, // e.g. 'Open to all undergraduate students'
 
@@ -78,16 +77,6 @@ export const eventConfig = {
 
   /** Rules — plain strings, e.g. 'Teams must carry valid college ID.' */
   rules: [],
-
-  /** Timeline — only confirmed entries. `time: null` renders as TBA. */
-  timeline: [
-    { label: 'Registrations open', date: null, time: null },
-    { label: 'Registration deadline', date: null, time: null },
-    { label: 'Mission day', date: '22 JAN 2027', time: null, primary: true },
-  ],
-
-  /** Rewards — e.g. { rank: '01', title: 'Winner', amount: '₹20,000' } */
-  rewards: [],
 
   /** Committee — fill name/role/photo (path in /public). Empty = placeholder card. */
   committee: [
