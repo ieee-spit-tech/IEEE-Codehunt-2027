@@ -10,6 +10,15 @@ npm run dev      # http://localhost:5173
 npm run build    # writes to dist/
 ```
 
+## Deploying on Vercel
+
+Import the GitHub repo in Vercel (Add New → Project). Everything is preset in `vercel.json` and `package.json`, so leave the build settings on their defaults:
+
+- **Build:** `npm ci`, then `npm run build`. Output is `dist/`. Node 24 (`engines` in `package.json`).
+- **No environment variables** are needed. Event details live in `src/config/eventConfig.js`.
+- **Caching:** hashed JS, CSS and font files are cached for a year. The operative photos are cached for a day, because their file names don't change when the image is replaced.
+- **Security headers:** a Content Security Policy, plus `nosniff`, no framing, a strict referrer policy and camera, microphone and location turned off. The policy only allows files from the site itself. If you later load anything from another domain (for example committee photos hosted elsewhere, or analytics), add that domain to the matching directive in `vercel.json` (`img-src`, `script-src` or `connect-src`). Outgoing links such as Unstop and WhatsApp aren't affected.
+
 ## Updating event details
 
 Edit `src/config/eventConfig.js` only. No component changes are needed.
